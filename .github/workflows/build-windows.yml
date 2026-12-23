@@ -28,6 +28,9 @@ jobs:
       - name: Instalar dependencias
         run: npm install --include=optional --no-audit --no-fund
 
+      - name: Instalar componente nativo de Rolldown para Windows
+        run: npm install --no-save --include=optional @rolldown/binding-win32-x64-msvc@1.5.1
+
       - name: Compilar NOVA SCREEN
         run: npm run build:win
 
