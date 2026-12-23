@@ -1,0 +1,41 @@
+name: Crear NOVA SCREEN para Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    defaults:
+      run:
+        working-directory: "NOVA-SCREEN-Windows-Complete (3)"
+
+    steps:
+      - name: Descargar proyecto
+        uses: actions/checkout@v4
+
+      - name: Instalar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: "NOVA-SCREEN-Windows-Complete (3)/package-lock.json"
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Compilar NOVA SCREEN
+        run: npm run build:win
+
+      - name: Guardar instalador y versión portable
+        uses: actions/upload-artifact@v4
+        with:
+          name: NOVA-SCREEN-Windows
+          path: |
+            NOVA-SCREEN-Windows-Complete (3)/release/*.exe
+          if-no-files-found: error
+          retention-days: 7
